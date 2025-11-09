@@ -1,9 +1,9 @@
 #!/bin/sh
 PARTICLE="Deuteron"
-ENERGY_RANGE="10GeV_100GeV"
+ENERGY_RANGE="10TeV_100TeV"
 HADRON_LIST="FTFP"
-FIRST_FILE_NUMBER=0501
-LAST_FILE_NUMBER=1000
+FIRST_FILE_NUMBER=0001
+LAST_FILE_NUMBER=0500
 
 output_path=/storage/gpfs_data/dampe/users/xiongzheng/v6r0p15/flight
 SUB_DIR=/storage/gpfs_data/dampe/users/xiongzheng/SKIM/DEUTERON/${ENERGY_RANGE}_${HADRON_LIST}/SUB
@@ -33,7 +33,6 @@ do
         echo "${FILE} is invalid (zombie, missing tree, empty histogram, or zero entries), resubmitting..."
         echo ${SUB_FILE}
         # condor_submit -spool -name sn01-htc.cr.cnaf.infn.it ${SUB_FILE}
-         condor 队列中的 job 名
         JOB_NAME="skim${PARTICLE}_${ENERGY_RANGE}_p${ID}"
         # 对应的提交文件路径
         if condor_q | grep -q "$JOB_NAME"; then

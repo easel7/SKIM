@@ -23,3 +23,9 @@ python ${SCRIPT_DIR}/skim_MC_newBGO_ML_XIONG.py \
     -pid Deuteron  \
     > ${LOG_DIR}/allDeuteron-v6r0p15_1TeV_10TeV_FTFP_part${1}.log 2>&1
 
+# python ${SCRIPT_DIR}/skim_MC_newBGO_ML_XIONG.py \
+#     -O /storage/gpfs_data/dampe/users/xiongzheng/EventShow \
+#     -i ${FILES_DIR}/allDeuteron-v6r0p15_1TeV_10TeV_FTFP_part${1}.txt \
+#     -s allDeuteron-v6r0p15_1TeV_10TeV_FTFP_part${1}_STK.root -mc \
+#     -pid Deuteron  \
+#     > ${LOG_DIR}/allDeuteron-v6r0p15_1TeV_10TeV_FTFP_part${1}.log 2>&1

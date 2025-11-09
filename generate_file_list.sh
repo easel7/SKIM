@@ -1,6 +1,6 @@
 # ========== 配置部分 ==========
 PARTICLE="Deuteron"
-ENERGY_RANGE="10GeV_100GeV"
+ENERGY_RANGE="10TeV_100TeV"
 HADRON_LIST="FTFP"
 
 # 主目录
@@ -20,7 +20,7 @@ echo "📄 Total entries: $(wc -l < "${TXT_FILE_NAME}.txt")"
 
 # ========== 拆分每 50 行 ==========
 echo "📦 Splitting file into chunks of 50 lines..."
-split -d -l 1 --numeric-suffixes=1 --suffix-length=4 --additional-suffix=.txt "${TXT_FILE_NAME}.txt" "${TXT_FILE_NAME}_part"
+split -d -l 20 --numeric-suffixes=1 --suffix-length=4 --additional-suffix=.txt "${TXT_FILE_NAME}.txt" "${TXT_FILE_NAME}_part"
 
 # ========== 显示拆分结果 ==========
 part_count=$(ls "${TXT_FILE_NAME}_part"*.txt 2>/dev/null | wc -l)

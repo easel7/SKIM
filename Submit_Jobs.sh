@@ -1,10 +1,10 @@
 #!/bin/sh
 # ========== 配置 ==========
 PARTICLE="Deuteron"
-ENERGY_RANGE="10GeV_100GeV"
+ENERGY_RANGE="10TeV_100TeV"
 HADRON_LIST="FTFP"
-FIRST_FILE_NUMBER=0996
-LAST_FILE_NUMBER=1000
+FIRST_FILE_NUMBER=0441
+LAST_FILE_NUMBER=0441
 sub_file_path=/storage/gpfs_data/dampe/users/xiongzheng/SKIM/DEUTERON/${ENERGY_RANGE}_${HADRON_LIST}/SUB
 
 for ID in $(seq -w ${FIRST_FILE_NUMBER} ${LAST_FILE_NUMBER}); 

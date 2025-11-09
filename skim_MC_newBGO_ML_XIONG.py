@@ -45,6 +45,9 @@ delta_theta_max = 25. # Degrees
 def modified_sigmoid(x, E0, Ymin, Ymax, Xmid, Slope):
     return Ymin + E0 * x + (Ymax - Ymin - E0 * x) / (1 + np.exp(-(x - Xmid) / Slope))
 
+def modified_sigmoid_Dev(x, C, X0, Sigma):
+    return C / Sigma * (np.exp(-(x - X0)/Sigma))
+
 def Mod_Sigmoid_Percentile(x, Xmid, Slope):
     return 1 / (1 + np.exp(-(x - Xmid) / Slope))
 
@@ -186,7 +189,6 @@ def main(args=None):
     fSTK_theta                     = array('d', [-999.]);          newtree.Branch("STK_theta",fSTK_theta,"STK_theta/D")
     # fSTK_cluster_H                 = ROOT.std.vector('double')();  newtree.Branch("STK_cluster_H",fSTK_cluster_H)
     # fSTK_cluster_plane             = ROOT.std.vector('int')();     newtree.Branch("STK_cluster_plane",fSTK_cluster_plane)
-
     #### BGO
     fBGO_MIP                           = array('i', [ 0 ] );         newtree.Branch("BGO_MIP",fBGO_MIP,"BGO_MIP/I")
     fBGO_HET                           = array('i', [ 0 ] );         newtree.Branch("BGO_HET",fBGO_HET,"BGO_HET/I")
@@ -210,7 +212,7 @@ def main(args=None):
     fBGO_ShowerAxis_Energy             = array('d', 14*[0.] );       newtree.Branch("BGO_ShowerAxis_Energy"           , fBGO_ShowerAxis_Energy            ,"BGO_ShowerAxis_Energy[14]/D")
     fBGO_ShowerAxis_Change             = array('d', 14*[0.] );       newtree.Branch("BGO_ShowerAxis_Change"           , fBGO_ShowerAxis_Change            ,"BGO_ShowerAxis_Change[14]/D")
     fBGO_ShowerAxis_Accumu             = array('d', 14*[0.] );       newtree.Branch("BGO_ShowerAxis_Accumu"           , fBGO_ShowerAxis_Accumu            ,"BGO_ShowerAxis_Accumu[14]/D")
-    fBGO_ShowerAxis_Accumu_err         = array('d', 14*[0.] )
+    # fBGO_ShowerAxis_Accumu_err         = array('d', 14*[0.] )
 
     fBGO_theta_phi_Err                = array('d', 2*[-999.]);       newtree.Branch("BGO_theta_phi_Err"    , fBGO_theta_phi_Err    , "BGO_theta_phi_Err[2]/D")
     fBGO_ReducedChi2                  = array('d', [-999.]);         newtree.Branch("BGO_ReducedChi2"      , fBGO_ReducedChi2      , "BGO_ReducedChi2/D")
@@ -235,12 +237,18 @@ def main(args=None):
     fSTKtrack_to_PSD_topY              = array('d', [-999.] );       newtree.Branch("STKtrack_to_PSD_topY",fSTKtrack_to_PSD_topY,"STKtrack_to_PSD_topY/D")
     fBGOtrack_to_PSD_topY              = array('d', [-999.] );       newtree.Branch("BGOtrack_to_PSD_topY",fBGOtrack_to_PSD_topY,"BGOtrack_to_PSD_topY/D")
 
-    fFit_Xmid           = array('d', [ -999. ] );      newtree.Branch("Fit_Xmid" ,fFit_Xmid ,"Fit_Xmid/D")
-    fFit_Sigma          = array('d', [ -999. ] );      newtree.Branch("Fit_Sigma",fFit_Sigma,"Fit_Sigma/D")
+    fFit_Xmid           = array('d', [ -999. ] );      newtree.Branch("Fit_Xmid"   ,fFit_Xmid ,"Fit_Xmid/D")
+    fFit_Sigma          = array('d', [ -999. ] );      newtree.Branch("Fit_Sigma"  ,fFit_Sigma,"Fit_Sigma/D")
+    fFit_Chi2NDF        = array('d', [ -999. ] );      newtree.Branch("Fit_Chi2NDF",fFit_Chi2NDF,"Fit_Chi2NDF/D")
+
+    fFitTail_A           = array('d', [ -999. ] );   newtree.Branch("FitTail_A"      ,fFitTail_A      ,"FitTail_A/D")
+    fFitTail_Xmid        = array('d', [ -999. ] );   newtree.Branch("FitTail_Xmid"   ,fFitTail_Xmid   ,"FitTail_Xmid/D")
+    fFitTail_Sigma       = array('d', [ -999. ] );   newtree.Branch("FitTail_Sigma"  ,fFitTail_Sigma  ,"FitTail_Sigma/D")
+    fFitTail_Chi2NDF     = array('d', [ -999. ] );   newtree.Branch("FitTail_Chi2NDF",fFitTail_Chi2NDF,"FitTail_Chi2NDF/D")
+
     if opts.mc:
         fMC_Xine_Verti  = array('d', [ -999. ] );      newtree.Branch("MC_Xine_Verti",fMC_Xine_Verti,"MC_Xine_Verti/D")
         fMC_Xine_Slant  = array('d', [ -999. ] );      newtree.Branch("MC_Xine_Slant",fMC_Xine_Slant,"MC_Xine_Slant/D")
-
 
     BGOz_Top_Edge  = 46.
     BGOz_Bot_Edge  = 448.
@@ -978,15 +986,15 @@ def main(args=None):
         if (fBGO_ShowerAxis_Energy[0] <= 0):  fBGO_ShowerAxis_Change[0] = -9.
         else:                                 fBGO_ShowerAxis_Change[0] = math.log10(fBGO_ShowerAxis_Energy[0] / pev.pEvtBgoHits().GetMIPsEnergy() * 1000. )
         fBGO_ShowerAxis_Accumu[0]     = fBGO_ShowerAxis_Energy[0]
-        fBGO_ShowerAxis_Accumu_err[0] = fBGO_ShowerAxis_Accumu[0] * 0.3
+        fBGO_ShowerAxis_Accumu_err[0] = np.sqrt(fBGO_ShowerAxis_Accumu[0] * 0.3)  # Simplify
         h_bgo_ene_lay[0].Fill((bgorec.GetELayer(0))/1000.)
         for ibgo in xrange(1,nlayer_bgo):
             h_bgo_ene_lay[ibgo].Fill((bgorec.GetELayer(ibgo))/1000.)
             # print " {} = {} , {} = {}".format(ibgo-1, fBGO_ShowerAxis_Energy[ibgo - 1], ibgo, fBGO_ShowerAxis_Energy[ibgo])
-            if ( fBGO_ShowerAxis_Energy[ibgo - 1] == 0 or fBGO_ShowerAxis_Energy[ibgo] == 0 ):  fBGO_ShowerAxis_Change[ibgo]   = -5.
+            if ( fBGO_ShowerAxis_Energy[ibgo - 1] == 0 or fBGO_ShowerAxis_Energy[ibgo] == 0 ):  fBGO_ShowerAxis_Change[ibgo] = -5.
             else:                                                                               fBGO_ShowerAxis_Change[ibgo] = math.log10(fBGO_ShowerAxis_Energy[ibgo] / fBGO_ShowerAxis_Energy[ibgo-1])
             fBGO_ShowerAxis_Accumu[ibgo]     = fBGO_ShowerAxis_Accumu[ibgo-1] + fBGO_ShowerAxis_Energy[ibgo]
-            fBGO_ShowerAxis_Accumu_err[ibgo] = fBGO_ShowerAxis_Accumu[ibgo] * 0.3
+            fBGO_ShowerAxis_Accumu_err[ibgo] = np.sqrt(fBGO_ShowerAxis_Accumu[ibgo]) * 0.3  # Simplify
         
         # 1. Prepare fitting Array
         x_vals = np.arange(14) + 0.5
@@ -1004,12 +1012,77 @@ def main(args=None):
         try:
             popt, pcov = curve_fit(modified_sigmoid, x_vals, y_vals, sigma=y_errs, p0=p0, bounds=(lower_bounds, upper_bounds), absolute_sigma=True, maxfev=10000)
             MIP_BGO, Ymin, Ymax, Xmid, Sigma = popt
-            fit_vals    = modified_sigmoid(x_vals, *popt)
+            fit_vals      = modified_sigmoid(x_vals, *popt)
             fFit_Xmid[0]  = Xmid
             fFit_Sigma[0] = Sigma
+            # === 计算 chi2 ===
+            residuals = (y_vals - fit_vals) / y_errs
+            chi2 = np.sum(residuals**2)
+            ndf  = len(y_vals) - len(popt)
+            fFit_Chi2NDF[0] = chi2 / ndf
             if opts.mc:
                 fMC_Xine_Verti[0] = ((stopZ_parent - 46) / 29. - Xmid)/ Sigma                                    # 29mm  BGO layer vertical depth
                 fMC_Xine_Slant[0] = ((stopZ_parent - 46) / math.cos(theta_truth*math.pi/180.)/29. - Xmid)/ Sigma # 29mm  BGO layer vertical depth
+        except Exception as e:
+            print("[WARN] BGO Layer Profile Fitting failed at Event:", iev, ":", e)
+
+        BGO_LayerEnergy_Accumu            = np.cumsum(BGO_LayerEnergy)
+        BGO_LayerEnergy_Accumu_err        = 0.3 * np.sqrt(BGO_LayerEnergy_Accumu)   # Simplify
+        BGO_LayerEnergy_Accumu_Change     = np.zeros(nlayer_bgo)
+        BGO_LayerEnergy_Accumu_Change_err = np.zeros(nlayer_bgo)
+        for i in range(nlayer_bgo):
+            if i == 0:
+                if BGO_LayerEnergy_Accumu[i] > 0:
+                    BGO_LayerEnergy_Accumu_Change[i]     = np.log10(BGO_LayerEnergy_Accumu[i] / BGO_E_MIP)
+                    BGO_LayerEnergy_Accumu_Change_err[i] = (1.0 / np.log(10)) * (BGO_LayerEnergy_Accumu_err[i] / BGO_LayerEnergy_Accumu[i])
+                else:
+                    BGO_LayerEnergy_Accumu_Change[i]     = -9.
+                    BGO_LayerEnergy_Accumu_Change_err[i] = 0.0
+            else:
+                if BGO_LayerEnergy_Accumu[i-1] > 0 and BGO_LayerEnergy_Accumu[i] > 0:
+                    BGO_LayerEnergy_Accumu_Change[i] = math.log10(BGO_LayerEnergy_Accumu[i] / BGO_LayerEnergy_Accumu[i-1])
+                    
+                    # Covariance
+                    k2 = 0.3**2
+                    var_acc  = k2 * BGO_LayerEnergy_Accumu[i]
+                    var_prev = k2 * BGO_LayerEnergy_Accumu[i-1]
+                    cov_acc_prev = k2 * BGO_LayerEnergy_Accumu[i-1]
+                    
+                    term = var_acc / (BGO_LayerEnergy_Accumu[i]**2) + var_prev / (BGO_LayerEnergy_Accumu[i-1]**2) - 2.0 * cov_acc_prev / (BGO_LayerEnergy_Accumu[i] * BGO_LayerEnergy_Accumu[i-1])
+                    if term < 0.0 and term > -1e-12:  # 容忍微小负数
+                        term = 0.0
+                    elif term < 0.0:
+                        term = 0.0
+                    BGO_LayerEnergy_Accumu_Change_err[i] = (1.0 / math.log(10)) * math.sqrt(term)
+                else:
+                    BGO_LayerEnergy_Accumu_Change[i]     = -5.
+                    BGO_LayerEnergy_Accumu_Change_err[i] = 0.0
+
+        # 获取符合范围的索引
+        mask = (x_vals >= math.floor(Xmid - 2*Sigma)  ) & (x_vals <= 14.5)
+        # 1. Prepare fitting Array
+        x_vals_Dev = x_vals[mask]
+        y_vals_Dev = BGO_LayerEnergy_Accumu_Change[mask]
+        y_errs_Dev = BGO_LayerEnergy_Accumu_Change_err[mask]
+
+        # 2. Mod sigmoid_Dev function (done, above)
+        # 3. Initial Value for fitting
+        p0_Dev = [Ymax, Xmid, Sigma]
+        lower_bounds_Dev = [np.max(b_vals), -20,   1e-4]
+        upper_bounds_Dev = [          10e6,  20,   1e2]
+        p0_Dev = np.clip(p0_Dev, lower_bounds_Dev, upper_bounds_Dev)
+        try:
+            popt, pcov = curve_fit(modified_sigmoid_Dev, x_vals_Dev, y_vals_Dev,  sigma=y_errs_Dev, p0=p0_Dev, bounds=(lower_bounds_Dev, upper_bounds_Dev), absolute_sigma=True, maxfev=10000)
+            A0, X0, S0 = popt
+            fit_vals_Dev = modified_sigmoid_Dev(x_vals_Dev, *popt)
+            # chi2 / NDF
+            fFitTail_A[0]     = A0
+            fFitTail_Xmid[0]  = X0
+            fFitTail_Sigma[0] = S0
+            residuals_Dev = (y_vals_Dev - fit_vals_Dev) / y_errs_Dev
+            chi2_Dev = np.sum(residuals_Dev**2)
+            ndf_Dev  = len(y_vals_Dev) - len(popt)
+            fFitTail_Chi2NDF[0] = chi2_Dev / ndf_Dev
         except Exception as e:
             print("[WARN] BGO Layer Profile Fitting failed at Event:", iev, ":", e)
 
