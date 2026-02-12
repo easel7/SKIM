@@ -2,7 +2,7 @@
 
 #### ML-SETUP
 source /cvmfs/dampe.cern.ch/centos7/etc/setup_conda_python2.7_tensorflow2.1.sh
-source /cvmfs/dampe.cern.ch/centos7/opt/ml-bgo-saturation-0.2.2/setup.sh
+source /cvmfs/dampe.cern.ch/centos7/opt/ml-bgo-saturation-0.3.0/setup.sh
 # source /cvmfs/dampe.cern.ch/centos7/opt/pevspace-ml-tracking-0-2-2/setup.sh
 dampe_init trunk
 

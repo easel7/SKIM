@@ -13,6 +13,6 @@ FILES_DIR=/storage/gpfs_data/dampe/users/xiongzheng/SKIM/DEUTERON/1TeV_10TeV_FTF
 LOG_DIR=/storage/gpfs_data/dampe/users/xiongzheng/SKIM/DEUTERON/1TeV_10TeV_FTFP/LOG
 
 python /storage/gpfs_data/dampe/users/xiongzheng/SKIM/DEUTERON/SkimSkeleton/skim_MC_newBGO_ML_XIONG.py \
-    -O /storage/gpfs_data/dampe/users/xiongzheng/v6r0p15/skim/allDeuteron-v6r0p15_1TeV_10TeV_FTFP \
-    -i /storage/gpfs_data/dampe/users/xiongzheng/SKIM/DEUTERON/1TeV_10TeV_FTFP/TXT/allDeuteron-v6r0p15_1TeV_10TeV_FTFP_part001.txt \
+    -O /storage/gpfs_data/dampe/users/xiongzheng/SKIM/DEUTERON/SkimSkeleton \
+    -i /storage/gpfs_data/dampe/users/xiongzheng/SKIM/DEUTERON/1TeV_10TeV_FTFP/TXT/allDeuteron-v6r0p15_1TeV_10TeV_FTFP_part0001_BK.txt \
     -s allDeuteron-v6r0p15_1TeV_10TeV_FTFP_part001.root -mc -pid Deuteron

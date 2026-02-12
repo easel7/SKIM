@@ -1,9 +1,24 @@
 #!/bin/sh
 PARTICLE="Deuteron"
-ENERGY_RANGE="10TeV_100TeV"
+# ENERGY_RANGE="10TeV_100TeV"
+# HADRON_LIST="FTFP"
+# FIRST_FILE_NUMBER=0001
+# LAST_FILE_NUMBER=0420
+
+ENERGY_RANGE="1TeV_10TeV"
 HADRON_LIST="FTFP"
 FIRST_FILE_NUMBER=0001
-LAST_FILE_NUMBER=0500
+LAST_FILE_NUMBER=2000
+
+# ENERGY_RANGE="100GeV_1TeV"
+# HADRON_LIST="FTFP"
+# FIRST_FILE_NUMBER=0501
+# LAST_FILE_NUMBER=2000
+
+# ENERGY_RANGE="10GeV_100GeV"
+# HADRON_LIST="FTFP"
+# FIRST_FILE_NUMBER=0001
+# LAST_FILE_NUMBER=1000
 
 output_path=/storage/gpfs_data/dampe/users/xiongzheng/v6r0p15/flight
 SUB_DIR=/storage/gpfs_data/dampe/users/xiongzheng/SKIM/DEUTERON/${ENERGY_RANGE}_${HADRON_LIST}/SUB
@@ -45,6 +60,10 @@ do
         fi
     else
         echo "${FILE} OK, entries = $CHECK_RESULT"
+        rm /storage/gpfs_data/dampe/users/xiongzheng/SKIM/DEUTERON/${ENERGY_RANGE}_${HADRON_LIST}/ERR/errorFile_${PARTICLE}_${ENERGY_RANGE}_${HADRON_LIST}_part${ID}.err
+        rm /storage/gpfs_data/dampe/users/xiongzheng/SKIM/DEUTERON/${ENERGY_RANGE}_${HADRON_LIST}/OUT/outputFile_${PARTICLE}_${ENERGY_RANGE}_${HADRON_LIST}_part${ID}.out
+        rm /storage/gpfs_data/dampe/users/xiongzheng/SKIM/DEUTERON/${ENERGY_RANGE}_${HADRON_LIST}/LOG/logFile_${PARTICLE}_${ENERGY_RANGE}_${HADRON_LIST}_part${ID}.log
+        rm /storage/gpfs_data/dampe/users/xiongzheng/SKIM/DEUTERON/${ENERGY_RANGE}_${HADRON_LIST}/LOG/all${PARTICLE}-v6r0p15_${ENERGY_RANGE}_${HADRON_LIST}_part${ID}.log
     fi
 done
 

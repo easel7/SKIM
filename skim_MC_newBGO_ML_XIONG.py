@@ -237,9 +237,11 @@ def main(args=None):
     fSTKtrack_to_PSD_topY              = array('d', [-999.] );       newtree.Branch("STKtrack_to_PSD_topY",fSTKtrack_to_PSD_topY,"STKtrack_to_PSD_topY/D")
     fBGOtrack_to_PSD_topY              = array('d', [-999.] );       newtree.Branch("BGOtrack_to_PSD_topY",fBGOtrack_to_PSD_topY,"BGOtrack_to_PSD_topY/D")
 
-    fFit_Xmid           = array('d', [ -999. ] );      newtree.Branch("Fit_Xmid"   ,fFit_Xmid ,"Fit_Xmid/D")
-    fFit_Sigma          = array('d', [ -999. ] );      newtree.Branch("Fit_Sigma"  ,fFit_Sigma,"Fit_Sigma/D")
-    fFit_Chi2NDF        = array('d', [ -999. ] );      newtree.Branch("Fit_Chi2NDF",fFit_Chi2NDF,"Fit_Chi2NDF/D")
+    fFit_Xmid           = array('d', [ -999. ] );      newtree.Branch("Fit_Xmid"        ,fFit_Xmid        ,"Fit_Xmid/D")
+    fFit_Sigma          = array('d', [ -999. ] );      newtree.Branch("Fit_Sigma"       ,fFit_Sigma       ,"Fit_Sigma/D")
+    fFit_Chi2NDF        = array('d', [ -999. ] );      newtree.Branch("Fit_Chi2NDF"     ,fFit_Chi2NDF     ,"Fit_Chi2NDF/D")
+    # fFit_ResRel         = array('d', [ -999. ] );      newtree.Branch("Fit_ResRel"      ,fFit_ResRel      ,"Fit_ResRel/D")
+    # fFit_ResRel_Layer   = array('d',14* [ -999. ] );   newtree.Branch("Fit_ResRel_Layer",fFit_ResRel_Layer,"Fit_ResRel_Layer[14]/D")
 
     fFitTail_A           = array('d', [ -999. ] );   newtree.Branch("FitTail_A"      ,fFitTail_A      ,"FitTail_A/D")
     fFitTail_Sigma       = array('d', [ -999. ] );   newtree.Branch("FitTail_Sigma"  ,fFitTail_Sigma  ,"FitTail_Sigma/D")
@@ -478,7 +480,7 @@ def main(args=None):
         if(etot < e_min): continue
         h_energy[1].Fill(etot)
         if opts.mc: fill_mc_histos(1, etot, etot_truth, theta_truth, 2.6, good_event, h_energy_truth, h_energy_matrix, h_energy_weight, h_energy_truth_weight, h_energy_truth_theta, h_energy_good, h_energy_bad) 
-        ###### Cut2 & 3: BGO Reconstruction && BGO acceptance at the 3rd last layer of the BGO  #######################
+        ###### Cut2 & 3: BGO Reconstruction && BGO acceptance at the last layer of the BGO  #######################
         x_proj_rec_BGOBot =  pevspace_api.GetDirectionBGOInteceptX() + BGOz_Bot_Edge  * pevspace_api.GetDirectionBGOSlopeX()
         y_proj_rec_BGOBot =  pevspace_api.GetDirectionBGOInteceptY() + BGOz_Bot_Edge  * pevspace_api.GetDirectionBGOSlopeY()
         x_proj_rec_BGOTop =  pevspace_api.GetDirectionBGOInteceptX() + BGOz_Top_Edge  * pevspace_api.GetDirectionBGOSlopeX()
@@ -1002,6 +1004,7 @@ def main(args=None):
         b_vals = np.array(fBGO_ShowerAxis_Energy)
         y_vals = np.array(fBGO_ShowerAxis_Accumu)
         y_errs = np.array(fBGO_ShowerAxis_Accumu_err)
+        peak_idx = np.argmax(fBGO_ShowerAxis_Change)
 
         # 2. Mod sigmoid function (done, above)
         # 3. Initial Value for fitting
@@ -1009,6 +1012,16 @@ def main(args=None):
         lower_bounds = [BGO_E_MIP*1e-3 ,               0,  np.max(b_vals), -20,   1e-4]
         upper_bounds = [BGO_E_MIP*1e3  ,  np.max(b_vals),            10e6,  20,   1e2]
         p0 = np.clip(p0, lower_bounds, upper_bounds)
+
+        # Debug print (Python 2.7 compatible)
+        # print("[DEBUG] BGO_AxisEnergy_Accumu = {}".format( fBGO_ShowerAxis_Accumu))
+        # print("[DEBUG] BGO_AxisEnergy_Accumu_err = {}".format( fBGO_ShowerAxis_Accumu_err))
+        # print("[DEBUG] peak_idx = {} ".format(peak_idx))
+        # print("[DEBUG] Fitting range: [{}, 14.5]".format(math.floor(Xmid - 2*Sigma)))
+        # print("[DEBUG] Selected x_vals_Dev = {}".format(x_vals_Dev))
+        # print("[DEBUG] Selected y_vals_Dev = {}".format(y_vals_Dev))
+        # print("[DEBUG] Selected y_errs_Dev = {}".format(y_errs_Dev))
+
         # 4. Fit
         try:
             popt, pcov = curve_fit(modified_sigmoid, x_vals, y_vals, sigma=y_errs, p0=p0, bounds=(lower_bounds, upper_bounds), absolute_sigma=True, maxfev=10000)
@@ -1021,11 +1034,26 @@ def main(args=None):
             chi2 = np.sum(residuals**2)
             ndf  = len(y_vals) - len(popt)
             fFit_Chi2NDF[0] = chi2 / ndf
+            # fFit_ResRel[0]  = np.sqrt(np.mean(((y_vals - fit_vals) / y_vals)**2))
+            # for ibgo in xrange(0,nlayer_bgo):
+            #     if y_vals[ibgo] > 0 and np.isfinite(y_vals[ibgo]):
+            #         fFit_ResRel_Layer[ibgo] = (y_vals[ibgo] - fit_vals[ibgo]) / y_vals[ibgo]
+            #     else:
+            #         fFit_ResRel_Layer[ibgo] = 0.
+
+            # print("[DEBUG] Xmid  = {}".format(Xmid))
+            # print("[DEBUG] Sigma = {}".format(Sigma))
+            # print("[DEBUG] chi2  = {}".format(chi2))
+            # print("[DEBUG] ndf   = {}".format(ndf))
+            # print("[DEBUG] chi2/ndf  = {}".format(chi2 / ndf))
             if opts.mc:
                 fMC_Xine_Verti[0] = ((stopZ_parent - 46) / 29. - Xmid)/ Sigma                                    # 29mm  BGO layer vertical depth
                 fMC_Xine_Slant[0] = ((stopZ_parent - 46) / math.cos(theta_truth*math.pi/180.)/29. - Xmid)/ Sigma # 29mm  BGO layer vertical depth
         except Exception as e:
             print("[WARN] BGO Layer Profile Fitting failed at Event:", iev, ":", e)
+            Xmid  = peak_idx + 0.5  # fallback
+            Sigma = 0.5                                               # fallback
+            Ymax  = np.log10(pev.pEvtPsdRec().GetTotalEnergy()/1000.) # fallback
 
         # hBGO4 & hBGO5
         BGO_LayerEnergy_Accumu            = np.cumsum(BGO_LayerEnergy/1000.)        # GeV
@@ -1060,7 +1088,9 @@ def main(args=None):
                     BGO_LayerEnergy_Accumu_Change_err[i] = 0.0
 
         # constraint fitting x value from Xmid - 2 * Sigma as the initial value till 14
-        mask = (x_vals >= math.floor(Xmid - 2*Sigma)  ) & (x_vals <= 13.5)
+        fit_low  = min(math.floor(Xmid - 2*Sigma), 10.5)
+        fit_high = 13.5
+        mask = (x_vals >= fit_low) & (x_vals <= fit_high)
         # 1. Prepare fitting Array
         x_vals_Dev = x_vals[mask]
         y_vals_Dev = BGO_LayerEnergy_Accumu_Change[mask]
@@ -1078,8 +1108,8 @@ def main(args=None):
         # 2. Mod sigmoid_Dev function (done, above)
         # 3. Initial Value for fitting
         p0_Dev = [Ymax, Xmid, Sigma]
-        lower_bounds_Dev = [0.0   , 1e-4,   1e-4]
-        upper_bounds_Dev = [10.0  , 1e2,   1e2]
+        lower_bounds_Dev = [0.0   , 1e-4,  1e-4]
+        upper_bounds_Dev = [100.0  , 1e2,   1e2]
         p0_Dev = np.clip(p0_Dev, lower_bounds_Dev, upper_bounds_Dev)
         try:
             popt, pcov = curve_fit(modified_DepEnergy_Dev, x_vals_Dev, y_vals_Dev,  sigma=y_errs_Dev, p0=p0_Dev, bounds=(lower_bounds_Dev, upper_bounds_Dev), absolute_sigma=True, maxfev=10000)
@@ -1156,8 +1186,8 @@ def main(args=None):
         fBGO_NDF_XZ_YZ[0]        = bgorec.GetNDFXZ()
         fBGO_NDF_XZ_YZ[1]        = bgorec.GetNDFYZ()
         fBGO_ReducedChi2[0]      = bgorec.GetReducedChi2()
-        fBGO_CoGZ_XY[0]          = bgorec.GetZCogX() # nergy-weighted Z coordinates of all X layers
-        fBGO_CoGZ_XY[1]          = bgorec.GetZCogY() # nergy-weighted Z coordinates of all Ys layers
+        fBGO_CoGZ_XY[0]          = bgorec.GetZCogX() # energy-weighted Z coordinates of all X layers
+        fBGO_CoGZ_XY[1]          = bgorec.GetZCogY() # energy-weighted Z coordinates of all Y layers
         fBGO_intercept_XZ_err[0] = bgorec.GetInterceptXZ()
         fBGO_intercept_XZ_err[1] = bgorec.GetErrorsXZ(0) # [0]: intercept, [1]: slope
         fBGO_intercept_YZ_err[0] = bgorec.GetInterceptYZ()

@@ -2,10 +2,10 @@
 
 # ========== 配置 ==========
 PARTICLE="Deuteron"
-ENERGY_RANGE="10TeV_100TeV"
+ENERGY_RANGE="1TeV_10TeV"
 HADRON_LIST="FTFP"
 FIRST_FILE_NUMBER=0001
-LAST_FILE_NUMBER=0500
+LAST_FILE_NUMBER=2000
 
 # ========== 路径配置 ==========
 BASE_DIR="/storage/gpfs_data/dampe/users/xiongzheng"
