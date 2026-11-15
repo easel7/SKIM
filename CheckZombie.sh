@@ -5,20 +5,20 @@ PARTICLE="Deuteron"
 # FIRST_FILE_NUMBER=0001
 # LAST_FILE_NUMBER=0420
 
-ENERGY_RANGE="1TeV_10TeV"
-HADRON_LIST="FTFP"
-FIRST_FILE_NUMBER=0001
-LAST_FILE_NUMBER=2000
+# ENERGY_RANGE="1TeV_10TeV"
+# HADRON_LIST="FTFP"
+# FIRST_FILE_NUMBER=0001
+# LAST_FILE_NUMBER=2000
 
 # ENERGY_RANGE="100GeV_1TeV"
 # HADRON_LIST="FTFP"
 # FIRST_FILE_NUMBER=0501
 # LAST_FILE_NUMBER=2000
 
-# ENERGY_RANGE="10GeV_100GeV"
-# HADRON_LIST="FTFP"
-# FIRST_FILE_NUMBER=0001
-# LAST_FILE_NUMBER=1000
+ENERGY_RANGE="10GeV_100GeV"
+HADRON_LIST="FTFP"
+FIRST_FILE_NUMBER=01001
+LAST_FILE_NUMBER=10000
 
 output_path=/storage/gpfs_data/dampe/users/xiongzheng/v6r0p15/flight
 SUB_DIR=/storage/gpfs_data/dampe/users/xiongzheng/SKIM/DEUTERON/${ENERGY_RANGE}_${HADRON_LIST}/SUB
@@ -47,7 +47,7 @@ do
     if [ "$CHECK_RESULT" == "ZOMBIE_DETECTED" ] || [ "$CHECK_RESULT" == "NO_TREE" ] || [ "$CHECK_RESULT" == "EMPTY_HIST" ] || [ "$CHECK_RESULT" -eq 0 ]; then
         echo "${FILE} is invalid (zombie, missing tree, empty histogram, or zero entries), resubmitting..."
         echo ${SUB_FILE}
-        # condor_submit -spool -name sn01-htc.cr.cnaf.infn.it ${SUB_FILE}
+        # condor_submit -spool -name sn01-htc.cr.cnaf.infn.it primary_unix_group=dampe ${SUB_FILE}
         JOB_NAME="skim${PARTICLE}_${ENERGY_RANGE}_p${ID}"
         # 对应的提交文件路径
         if condor_q | grep -q "$JOB_NAME"; then
@@ -56,7 +56,7 @@ do
             echo "${FILE} resubmitting ..."
             # 真正提交
             rm ${FILE}
-            condor_submit -spool -name sn01-htc.cr.cnaf.infn.it ${SUB_FILE}
+            # condor_submit -spool -name sn01-htc.cr.cnaf.infn.it primary_unix_group=dampe ${SUB_FILE}
         fi
     else
         echo "${FILE} OK, entries = $CHECK_RESULT"

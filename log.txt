@@ -1,0 +1,113 @@
+ui-tier1.cr.cnaf.infn.it
+DAMPE software setup - core
+DmpBuild: /cvmfs/dampe.cern.ch/centos7/opt/DMPSW/trunk
+Loading DAMPE Kernel:
+**************************************************
+      Offline software of DAMPE (DMPSW)
+      version:  6.1(alpha)
+**************************************************
+  [Service manager]	Adding element: DmpIOSvc
+Initialising DAMPE Geometry manager:
+  INFO:    []  [GeometryManager::init]  Reading XML parameter files ... 
+  INFO:    []  [GeometryManager::init]  ... finished reading parameter files
+mc_pdg_particle_id 1000010020, mc_particle_Z 1
+====> reading files in  ...  /storage/gpfs_data/dampe/users/xiongzheng/SKIM/DEUTERON/1TeV_10TeV_FTFP/TXT/allDeuteron-v6r0p15_1TeV_10TeV_FTFP_part0001_BK.txt
+Trying to load tf.keras ... 
+ ... done!
+Advanced tf.keras setup... 
+... FAILED advanced tf.keras setup
+WARNING: tf.keras random seed function not set!
+ skimming files 
+* * will create output here: /storage/gpfs_data/dampe/users/xiongzheng/SKIM/DEUTERON/SkimSkeleton
+skim output file /storage/gpfs_data/dampe/users/xiongzheng/SKIM/DEUTERON/SkimSkeleton/allDeuteron-v6r0p15_1TeV_10TeV_FTFP_part001.root
+0 /storage/gpfs_data/dampe/users/xiongzheng/v6r0p15/reco_Quench/allDeuteron-v6r0p15_1TeV_10TeV_FTFP/000001_001000/allDeuteron-v6r0p15_1TeV_10TeV_FTFP.noOrb.000001.reco.root
+BGO Quenching: ON
+ Number of events:  1000
+Processing event:  0
+DmpEvent::GetHead::Creating-DmpEvent-As-Singleton
+DmpEvent::InitHead
+DmpChain::GetDmpEvent::RecognizedAs::Simu
+DmpChain::SetBrAdd::FoundBranch::StkKalmanTracks::NotImplementedYet
+DmpChain::SetBrAdd::FoundBranch::DmpEvtBgoRec::NotImplementedYet
+DmpChain::SetBrAdd::FoundBranch::DmpEvtBgoQuenchRec::NotImplementedYet
+DmpChain::SetBrAdd::FoundBranch::DmpGlobTracks::NotImplementedYet
+DmpChain::SetBrAdd::FoundBranch::EventHeader::NotImplementedYet
+DmpChain::SetBrAdd::FoundBranch::DmpEvtBgoHits::NotImplementedYet
+DmpChain::SetBrAdd::FoundBranch::StkClusterCollection::NotImplementedYet
+DmpChain::SetBrAdd::FoundBranch::DmpStkLadderAdcCollection::NotImplementedYet
+DmpChain::SetBrAdd::FoundBranch::DmpStkEventMetadata::NotImplementedYet
+('[PeVSPACE] - INFO - [__set_config__] Default configuration changed to = ', 'ions')
+[PeVSPACE] - INFO - 
+('[PeVSPACE] - INFO - ', ' loaded model:  ', 'model_V5p2__he_e_p_plus100-500TeV_plusPEVp.h5')
+('[PeVSPACE] - INFO - ', ' ...model id:   ', <tensorflow.python.keras.engine.training.Model object at 0x7f8ac2d50fd0>)
+[PeVSPACE] - INFO - 
+('[PeVSPACE] - INFO - ', ' loaded model:  ', 'model_V5p2__he_e_p_het_exfid_meanabs__10-2000GeV_32bt20it.h5')
+('[PeVSPACE] - INFO - ', ' ...model id:   ', <tensorflow.python.keras.engine.training.Model object at 0x7f8ab5ff5990>)
+[PeVSPACE] - INFO - 
+('[PeVSPACE] - INFO - ', ' loaded model:  ', 'model_V5p2__he_e_p__05-2000GeV.h5')
+('[PeVSPACE] - INFO - ', ' ...model id:   ', <tensorflow.python.keras.engine.training.Model object at 0x7f8ac3ad6990>)
+[PeVSPACE] - INFO - 
+('[PeVSPACE] - INFO - ', ' loaded model:  ', 'model_V5p2__he_e_p_100-5000TeV_meanabsloss.h5')
+('[PeVSPACE] - INFO - ', ' ...model id:   ', <tensorflow.python.keras.engine.training.Model object at 0x7f8aa69dfd10>)
+('[PeVSPACE] - INFO - ', 'using calo model set: ')
+('               model', ':', <tensorflow.python.keras.engine.training.Model object at 0x7f8ac2d50fd0>)
+('       model_highest', ':', <tensorflow.python.keras.engine.training.Model object at 0x7f8aa69dfd10>)
+('           model_low', ':', <tensorflow.python.keras.engine.training.Model object at 0x7f8ac3ad6990>)
+('        model_middle', ':', <tensorflow.python.keras.engine.training.Model object at 0x7f8ab5ff5990>)
+('         thr_gev_low', ':', 10.0)
+('      thr_gev_middle', ':', 300.0)
+('     thr_tev_highest', ':', 20.0)
+[PeVSPACE] - INFO - 
+('[PeVSPACE] - INFO - ', ' loaded model:  ', 'model_zvertex_V5_STK-stkconv2-STKCN_8BIT_uptoFe_07iters.h5')
+('[PeVSPACE] - INFO - ', ' ...model id:   ', <tensorflow.python.keras.engine.training.Model object at 0x7f8aa3f98890>)
+[PeVSPACE] - INFO - 
+('[PeVSPACE] - INFO - ', ' loaded model:  ', 'V3_model_50micron_AFTER_400micron_mabs_HET_GeV_TeV_pHeIronAccurate__20iter.h5')
+('[PeVSPACE] - INFO - ', ' ...model id:   ', <tensorflow.python.keras.engine.training.Model object at 0x7f8aa3f95b10>)
+[PeVSPACE] - INFO - 
+('[PeVSPACE] - INFO - ', ' loaded model:  ', 'V3_model_50micron_huge-nofluka-plusiron_meanabsoluteloss_30iter.h5')
+('[PeVSPACE] - INFO - ', ' ...model id:   ', <tensorflow.python.keras.engine.training.Model object at 0x7f8a9e3046d0>)
+[PeVSPACE] - INFO - 
+('[PeVSPACE] - INFO - ', ' loaded model:  ', 'V3_model_50micron_huge-nofluka-plusiron_meanabsoluteloss_30iter.h5')
+('[PeVSPACE] - INFO - ', ' ...model id:   ', <tensorflow.python.keras.engine.training.Model object at 0x7f8a9c387890>)
+('[PeVSPACE] - INFO - ', 'using tracker model set: ')
+('       lowst_thr_tev', ':', 0.3)
+('            model_he', ':', <tensorflow.python.keras.engine.training.Model object at 0x7f8a9c387890>)
+('            model_le', ':', <tensorflow.python.keras.engine.training.Model object at 0x7f8a9e3046d0>)
+('        model_lowest', ':', <tensorflow.python.keras.engine.training.Model object at 0x7f8aa3f95b10>)
+('       model_thr_tev', ':', 20.0)
+[PeVSPACE] - INFO - 
+('[PeVSPACE] - INFO - ', ' loaded model:  ', 'V3_model_400micron_GeV_TeV_pHeIron_40epochs.h5')
+('[PeVSPACE] - INFO - ', ' ...model id:   ', <tensorflow.python.keras.engine.training.Model object at 0x7f8a9f14d750>)
+('[PeVSPACE] - INFO - ', 'using tracker model set: ')
+('       lowst_thr_tev', ':', 1.0)
+('            model_he', ':', None)
+('            model_le', ':', None)
+('        model_lowest', ':', <tensorflow.python.keras.engine.training.Model object at 0x7f8a9f14d750>)
+('       model_thr_tev', ':', 20.0)
+[PeVSPACE] - INFO - [__get_stkcomnoisehelper__] creating common noise helper/emulator (running on MC)
+('[CommonNoiseHelper::__get_cn__] : __apply_cn_value__ = ', False)
+('[CommonNoiseHelper::__get_cn__] : __stk_cluster_minor_cut__ = ', 0.0)
+('[PeVSPACE] - INFO - [Initialize] initialised successfully! runondata = ', False)
+[DampeBgoApi::Initialize] initialised successfully!
+[DampeBgoApi::Initialize] initialised successfully!
+[CommonNoiseHelper::__get_cn__] : found common noise saturation for the event!
+	Reading file	/cvmfs/dampe.cern.ch/centos7/opt/DMPSW/trunk/share/Calibration/CalPar/PsdE_HitPositionCorrection.mcpos
+N Clusters = 28
+N Clusters = 84
+N Clusters = 277
+N Clusters = 214
+N Clusters = 420
+N Clusters = 141
+N Clusters = 18
+All statistic:    1000.0
+Wrong ID for MC  0
+Events not passint the new BGO-STK match  0
+Current directory before tree write and Cd: '/storage/gpfs_data/dampe/users/xiongzheng/SKIM/DEUTERON/SkimSkeleton/allDeuteron-v6r0p15_1TeV_10TeV_FTFP_part001.root'.
+
+Current directory before tree write: '/storage/gpfs_data/dampe/users/xiongzheng/SKIM/DEUTERON/SkimSkeleton/allDeuteron-v6r0p15_1TeV_10TeV_FTFP_part001.root'.
+
+Current directory after tree write: '/storage/gpfs_data/dampe/users/xiongzheng/SKIM/DEUTERON/SkimSkeleton/allDeuteron-v6r0p15_1TeV_10TeV_FTFP_part001.root'.
+
+Current directory after cd: '/storage/gpfs_data/dampe/users/xiongzheng/SKIM/DEUTERON/SkimSkeleton/allDeuteron-v6r0p15_1TeV_10TeV_FTFP_part001.root'.
+
+3:02:04.848817

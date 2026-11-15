@@ -1,0 +1,15 @@
+universe = vanilla
+JobBatchName = skimDeuteron_1TeV_10TeV_p0001_BK
+
+executable = /storage/gpfs_data/dampe/users/xiongzheng/SKIM/DEUTERON/SkimSkeleton/EventShow/lunch_EventShow.sh
+arguments  = 0001
+
+output = /storage/gpfs_data/dampe/users/xiongzheng/SKIM/DEUTERON/1TeV_10TeV_FLUKA/OUT/outputFile_Deuteron_1TeV_10TeV_FLUKA_part0001_BK.out
+error  = /storage/gpfs_data/dampe/users/xiongzheng/SKIM/DEUTERON/1TeV_10TeV_FLUKA/ERR/errorFile_Deuteron_1TeV_10TeV_FLUKA_part0001_BK.err
+log    = /storage/gpfs_data/dampe/users/xiongzheng/SKIM/DEUTERON/1TeV_10TeV_FLUKA/LOG/logFile_Deuteron_1TeV_10TeV_FLUKA_part0001_BK.log
+
+ShouldTransferFiles = Yes
+WhenToTransferOutput = ON_EXIT
+RequestMemory = 4000
+
+queue 1

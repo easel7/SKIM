@@ -1062,10 +1062,11 @@ def main(args=None):
         BGO_LayerEnergy_Accumu_Change_err = np.zeros(nlayer_bgo)
         for i in range(nlayer_bgo):
             if i == 0:
-                BGO_LayerEnergy_Accumu_Change[i]     = np.log10(BGO_LayerEnergy_Accumu[i] / BGO_E_MIP)
                 if BGO_LayerEnergy_Accumu[i] > 0:
+                    BGO_LayerEnergy_Accumu_Change[i]     = np.log10(BGO_LayerEnergy_Accumu[i] / BGO_E_MIP)
                     BGO_LayerEnergy_Accumu_Change_err[i] = (1.0 / np.log(10)) * (BGO_LayerEnergy_Accumu_err[i] / BGO_LayerEnergy_Accumu[i])
                 else:
+                    BGO_LayerEnergy_Accumu_Change[i]     = 0.0
                     BGO_LayerEnergy_Accumu_Change_err[i] = 0.0
             else:
                 if BGO_LayerEnergy_Accumu[i-1] > 0 and BGO_LayerEnergy_Accumu[i] > 0:
